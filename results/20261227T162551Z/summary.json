@@ -1,0 +1,22 @@
+[
+  {
+    "log": "after_after.log",
+    "exit": 0,
+    "expected_summary": true
+  },
+  {
+    "log": "after_before.log",
+    "exit": 1,
+    "expected_summary": true
+  },
+  {
+    "log": "before_after.log",
+    "exit": 0,
+    "expected_summary": true
+  },
+  {
+    "log": "before_before.log",
+    "exit": 1,
+    "expected_summary": true
+  }
+]

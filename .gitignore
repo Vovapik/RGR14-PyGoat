@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.venv14/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# IDE
+.idea/
+.vscode/
+
+# Local environment
+.env
+.env.*
+*.sqlite3
+*.db
+*.key
+*.pem
+
+# Archives and documents
+*.zip
+*.bundle
+*.docx
+*.pdf
+*.whl
+
+# Local dependencies
+PyGoat-full/
+wheels/
+
+# Temporary files
+*.tmp
+*.bak
+.DS_Store
+~$*

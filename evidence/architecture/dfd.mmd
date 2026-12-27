@@ -1,0 +1,29 @@
+flowchart TB
+ E1["E1 Клієнт Django / браузер"]
+ subgraph infra["Окреме розгортання Compose"]
+ G["G Traefik"]
+ M["M Міграції"]
+ end
+ subgraph app["Контейнер Django"]
+ P1["P1 Middleware та URL"]
+ P2["P2 Introduction, auth, admin, allauth"]
+ P3["P3 Challenge"]
+ P4["P4 Scoring та сигнали"]
+ D1[("D1 Дані Django")]
+ D2[("D2 Налаштування")]
+ end
+ E1 -->|F1 тестовий HTTPS-запит| P1
+ P1 -->|F2 HTML і заголовки| E1
+ P1 <-->|F3 форми та сесії| P2
+ P2 <-->|F4 облікові дані| D1
+ P1 <-->|F5 завдання| P3
+ P3 -->|F6 події| P4
+ P4 <-->|F7 бали| D1
+ P3 <-->|F8 стан завдань| D1
+ D2 -->|F9 правила| P1
+ E1 <-.->|F10 HTTP| G
+ G <-.->|F11 проксі| P1
+ M -.->|F12 схема| D1
+ P3 <-.->|F13 керування| X["X Docker і лабораторії"]
+ P2 <-.->|F14 соціальний вхід| O["O Зовнішній провайдер"]
+ P1 <-->|F15 рейтинг| P4

@@ -1,0 +1,1 @@
+{"dependencies": [{"name": "asgiref", "version": "3.14.0", "vulns": []}, {"name": "dj-database-url", "version": "3.2.0", "vulns": []}, {"name": "django", "version": "5.2.20", "vulns": []}, {"name": "sqlparse", "version": "0.6.1", "vulns": []}], "fixes": []}

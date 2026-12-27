@@ -1,0 +1,11 @@
+Sun Dec 27 16:44:03 UTC 2026
+PRETTY_NAME="Linux Mint 22.3"
+git version 2.43.0
+Version 1.66.1
+2aa4cc14f251e4a780e94e200aed6b36a5b15c21
+463
+git fsck --full exit=0
+clean
+requirements identical
+dcef18d813a7540c08874100196a1b61dd302ddbcf206d93becccaa67aa8686d  requirements.txt
+306d06b5365fa15e78fe5e1071ce18eae35f374391b797033b3d4e89979e6bbb  pygoat/settings.py

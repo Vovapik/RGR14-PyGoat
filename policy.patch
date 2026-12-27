@@ -1,0 +1,43 @@
+diff --git a/pygoat/lab_settings.py b/pygoat/lab_settings.py
+new file mode 100644
+index 0000000..4d48f11
+--- /dev/null
++++ b/pygoat/lab_settings.py
+@@ -0,0 +1,10 @@
++"""Opt-in overlay for an offline PyGoat installation. Not a production configuration."""
++from .settings import *  # noqa: F403
++from os import environ
++SECRET_KEY = environ['LAB_DJANGO_KEY']
++ALLOWED_HOSTS = ['lab.test']
++DEBUG = False
++CSRF_TRUSTED_ORIGINS = []
++SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = True
++SESSION_COOKIE_DOMAIN = CSRF_COOKIE_DOMAIN = None
++MIDDLEWARE = ['pygoat.profile.LabPolicy', *MIDDLEWARE]
+diff --git a/pygoat/profile.py b/pygoat/profile.py
+new file mode 100644
+index 0000000..8ad3f97
+--- /dev/null
++++ b/pygoat/profile.py
+@@ -0,0 +1,21 @@
++"""Only for the closed, HTTPS, single-origin lab."""
++from django.http import HttpResponseForbidden
++from django.utils.cache import patch_cache_control
++
++class LabPolicy:
++    def __init__(self, get_response):
++        self.next = get_response
++
++    def __call__(self, request):
++        if request.get_host().lower() != 'lab.test':
++            return HttpResponseForbidden()
++        if request.method not in {'GET','HEAD','OPTIONS'}:
++            if request.headers.get('Origin') != 'https://lab.test':
++                return HttpResponseForbidden()
++        response = self.next(request)
++        patch_cache_control(response, no_store=True, private=True)
++        response['Referrer-Policy'] = 'same-origin'
++        rule = "form-action 'self'; frame-ancestors 'none'; base-uri 'self'"
++        if 'Content-Security-Policy' not in response:
++            response['Content-Security-Policy'] = rule
++        return response

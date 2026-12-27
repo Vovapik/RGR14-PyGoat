@@ -1,0 +1,19 @@
+network=lo routes=0 Django 4.2 Python 3.12.16
+SQLite migrations OK 9 middleware
+/register Registration
+/login/ login
+test_01_host (__main__.Forms.test_01_host) ... ok
+test_02_origin (__main__.Forms.test_02_origin) ... ok
+test_03_cache (__main__.Forms.test_03_cache) ... ok
+test_04_referrer (__main__.Forms.test_04_referrer) ... ok
+test_05_forms (__main__.Forms.test_05_forms) ... ok
+test_06_form (__main__.Forms.test_06_form) ... ok
+test_07_validation (__main__.Forms.test_07_validation) ... ok
+test_08_csrf (__main__.Forms.test_08_csrf) ... ok
+test_09_login (__main__.Forms.test_09_login) ... ok
+test_10_home (__main__.Forms.test_10_home) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.080s
+
+OK

@@ -1,0 +1,53 @@
+2026-12-27T16:41:28.942531+00:00
+network=lo routes=0 Django 4.2 Python 3.12.16
+SQLite migrations OK 8 middleware
+/register Registration
+/login/ login
+test_01_host (__main__.Forms.test_01_host) ... FAIL
+test_02_origin (__main__.Forms.test_02_origin) ... FAIL
+test_03_cache (__main__.Forms.test_03_cache) ... FAIL
+test_04_referrer (__main__.Forms.test_04_referrer) ... ok
+test_05_forms (__main__.Forms.test_05_forms) ... FAIL
+test_06_form (__main__.Forms.test_06_form) ... ok
+test_07_validation (__main__.Forms.test_07_validation) ... ok
+test_08_csrf (__main__.Forms.test_08_csrf) ... ok
+test_09_login (__main__.Forms.test_09_login) ... ok
+test_10_home (__main__.Forms.test_10_home) ... ok
+
+======================================================================
+FAIL: test_01_host (__main__.Forms.test_01_host)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tests/regression.py", line 28, in test_01_host
+    self.assertEqual(self.c.get('/register',secure=True,HTTP_HOST='127.0.0.1').status_code,403)
+AssertionError: 200 != 403
+
+======================================================================
+FAIL: test_02_origin (__main__.Forms.test_02_origin)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tests/regression.py", line 30, in test_02_origin
+    self.assertEqual(self.post(False).status_code,403)
+AssertionError: 200 != 403
+
+======================================================================
+FAIL: test_03_cache (__main__.Forms.test_03_cache)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tests/regression.py", line 32, in test_03_cache
+    self.assertIn('no-store',self.r.get('Cache-Control',''))
+AssertionError: 'no-store' not found in ''
+
+======================================================================
+FAIL: test_05_forms (__main__.Forms.test_05_forms)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tests/regression.py", line 36, in test_05_forms
+    self.assertIn("form-action 'self'",self.r.get('Content-Security-Policy',''))
+AssertionError: "form-action 'self'" not found in ''
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.111s
+
+FAILED (failures=4)
+exit= 1

@@ -1,0 +1,11 @@
+﻿Тест;До;Після;Повтор збігся
+test_01_host;FAIL;ok;так
+test_02_origin;FAIL;ok;так
+test_03_cache;FAIL;ok;так
+test_04_referrer;ok;ok;так
+test_05_forms;FAIL;ok;так
+test_06_form;ok;ok;так
+test_07_validation;ok;ok;так
+test_08_csrf;ok;ok;так
+test_09_login;ok;ok;так
+test_10_home;ok;ok;так

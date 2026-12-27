@@ -1,0 +1,18 @@
+socket: EPERM
+original settings verified
+5.2.20 after ['pygoat.profile.LabPolicy', 'django.middleware.security.SecurityMiddleware', 'django.middleware.common.CommonMiddleware', 'django.middleware.csrf.CsrfViewMiddleware', 'django.middleware.clickjacking.XFrameOptionsMiddleware']
+test_01_host (__main__.Policy.test_01_host) ... ok
+test_02_origin (__main__.Policy.test_02_origin) ... ok
+test_03_cache (__main__.Policy.test_03_cache) ... ok
+test_04_referrer (__main__.Policy.test_04_referrer) ... ok
+test_05_forms (__main__.Policy.test_05_forms) ... ok
+test_06_read (__main__.Policy.test_06_read) ... ok
+test_07_post (__main__.Policy.test_07_post) ... ok
+test_08_csrf (__main__.Policy.test_08_csrf) ... ok
+test_09_frame (__main__.Policy.test_09_frame) ... ok
+test_10_egress (__main__.Policy.test_10_egress) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.009s
+
+OK

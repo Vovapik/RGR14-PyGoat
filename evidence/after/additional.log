@@ -1,0 +1,8 @@
+test_existing_csp (__main__.Extra.test_existing_csp) ... ok
+test_login_policy (__main__.Extra.test_login_policy) ... ok
+test_unrelated_response (__main__.Extra.test_unrelated_response) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.154s
+
+OK

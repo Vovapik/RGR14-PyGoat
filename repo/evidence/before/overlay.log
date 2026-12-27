@@ -1,0 +1,15 @@
+socket: EPERM
+settings.py sha256 306d06b5365fa15e78fe5e1071ce18eae35f374391b797033b3d4e89979e6bbb Django 4.2
+test_debug_off (__main__.Overlay.test_debug_off) ... ok
+test_existing_order (__main__.Overlay.test_existing_order) ... ok
+test_first_layer (__main__.Overlay.test_first_layer) ... ok
+test_host_only (__main__.Overlay.test_host_only) ... ok
+test_key_source (__main__.Overlay.test_key_source) ... ok
+test_no_extra_origins (__main__.Overlay.test_no_extra_origins) ... ok
+test_secure_cookies (__main__.Overlay.test_secure_cookies) ... ok
+test_single_host (__main__.Overlay.test_single_host) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.000s
+
+OK
